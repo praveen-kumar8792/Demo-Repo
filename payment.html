@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment</title>
+</head>
+<body>
+
+  <main>
+    <h1>Checkout & Payment</h1>
+
+    <section>
+      <h2>Order Summary</h2>
+      <p>Plan / Item: Standard Plan</p>
+      <p><strong>Total Amount: ₹999.00</strong></p>
+    </section>
+
+    <hr>
+
+    <form action="/process-payment" method="POST">
+      <fieldset>
+        <legend>Select Payment Method</legend>
+        <div>
+          <input type="radio" id="method-card" name="payment_method" value="card" checked>
+          <label for="method-card">Credit / Debit Card</label>
+        </div>
+        <div>
+          <input type="radio" id="method-upi" name="payment_method" value="upi">
+          <label for="method-upi">UPI</label>
+        </div>
+        <div>
+          <input type="radio" id="method-netbanking" name="payment_method" value="netbanking">
+          <label for="method-netbanking">Net Banking</label>
+        </div>
+      </fieldset>
+      <br>
+
+      <fieldset>
+        <legend>Card Details</legend>
+        <div>
+          <label for="card-name">Name on Card:</label><br>
+          <input type="text" id="card-name" name="card_name" placeholder="John Doe">
+        </div>
+        <br>
+
+        <div>
+          <label for="card-number">Card Number:</label><br>
+          <input type="text" id="card-number" name="card_number" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456">
+        </div>
+        <br>
+
+        <div>
+          <label for="expiry">Expiry Date (MM/YY):</label><br>
+          <input type="text" id="expiry" name="expiry" maxlength="5" placeholder="08/29">
+        </div>
+        <br>
+
+        <div>
+          <label for="cvv">CVV:</label><br>
+          <input type="password" id="cvv" name="cvv" inputmode="numeric" maxlength="4" placeholder="123">
+        </div>
+      </fieldset>
+      <br>
+
+      <fieldset>
+        <legend>UPI Details (If paying via UPI)</legend>
+        <div>
+          <label for="upi-id">UPI ID:</label><br>
+          <input type="text" id="upi-id" name="upi_id" placeholder="yourname@upi">
+        </div>
+      </fieldset>
+      <br>
+
+      <fieldset>
+        <legend>Billing Address</legend>
+        <div>
+          <label for="address">Street Address:</label><br>
+          <input type="text" id="address" name="address" placeholder="123 Main Street" required>
+        </div>
+        <br>
+
+        <div>
+          <label for="city">City:</label><br>
+          <input type="text" id="city" name="city" placeholder="Hyderabad" required>
+        </div>
+        <br>
+
+        <div>
+          <label for="pincode">PIN Code:</label><br>
+          <input type="text" id="pincode" name="pincode" inputmode="numeric" maxlength="6" placeholder="500003" required>
+        </div>
+      </fieldset>
+      <br>
+
+      <button type="submit">Pay Now</button>
+    </form>
+
+    <p>
+      <a href="index.html">Cancel and return to Login</a>
+    </p>
+  </main>
+
+</body>
+</html>
